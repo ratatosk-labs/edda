@@ -24,7 +24,7 @@ Series, anime and movies are separate libraries, each with its own root folder, 
 
 ## Without downloads
 
-Indexers and a download client are optional. Leave both out and ratatosk manages the library you already have: it adds existing folders from the Manual import page, keeps metadata current, names and organises files, reads their audio and subtitle languages, and shows what is missing. Searching, the queue and the blocklist are hidden. Add indexers and a client later and it starts downloading. See the [library-only example](/docs/examples#library-only).
+Indexers and a download client are optional. Leave both out and ratatosk manages the library you already have: it adds the folders you already have through [Library import](/docs/install#an-existing-library), keeps metadata current, names and organises files, reads their audio and subtitle languages, and shows what is missing. Searching, the queue and the blocklist are hidden. Add indexers and a client later and it starts downloading. See the [library-only example](/docs/examples#library-only).
 
 ## Declared in a file
 

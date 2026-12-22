@@ -118,6 +118,15 @@ journalctl -u ratatosk | grep -i "setup code"        # NixOS
 
 Open ratatosk, enter the code and choose a password of at least 12 characters. The code makes sure that whoever reaches a new instance first cannot claim it. To start over, run `ratatosk reset-admin` and restart. For sign-in through an OIDC provider, see [Signing in](/docs/sign-in).
 
+## An existing library
+
+Point the library roots at the folders you already have, then open **Library import**. It lists every folder in the roots that is not in the library yet:
+
+- **Identified**: the folder's name carries a TVDB or TMDB id, such as `Breaking Bad (2008) [tvdbid-81189]` or `Inception (2010) [tmdbid-27205]`. Each row shows what the id is. Import them all at once.
+- **Not identified**: no id in the name, or one that is not found. Nothing is guessed: identify each folder by searching for it, and it moves to the first list.
+
+Imported items get their library's default profile. Only what is on disk is monitored, the episodes you have and the seasons they are in, so episodes those seasons gain later are picked up too. Nothing is searched at import. From then on RSS finds new episodes and better releases; to fill gaps, monitor the episodes you are missing and they are searched like any other. Files are left where they are; [rename](/docs/reference#naming) them later if you want ratatosk's names.
+
 ## Kubernetes
 
 The same image works in a cluster. The config can come from a ConfigMap: ratatosk polls the file every few seconds, so ConfigMap updates are picked up without a restart. Secrets can come from a Secret with `envFrom`. Use a ReadWriteOnce volume for the data folder.
