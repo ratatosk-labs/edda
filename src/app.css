@@ -97,9 +97,12 @@ body {
 ::selection {
 	background: color-mix(in srgb, var(--cap) 28%, transparent);
 }
-:focus-visible {
-	outline: 2px solid var(--cap);
-	outline-offset: 2px;
+/* in the base layer, so utilities such as outline-none can override it */
+@layer base {
+	:focus-visible {
+		outline: 2px solid var(--cap);
+		outline-offset: 2px;
+	}
 }
 
 /* Screenshots: one per theme */
