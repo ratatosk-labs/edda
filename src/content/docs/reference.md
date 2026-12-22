@@ -15,7 +15,7 @@ Address to listen on. Default `:8080`.
 
 ### `server.publicURL`
 
-**Required.** The address people use to reach ratatosk, such as `https://ratatosk.example.com`. Used for the OIDC redirect (`/auth/callback` under it) and for links. An absolute http(s) URL.
+**Required.** The address people use to reach ratatosk, such as `https://ratatosk.example.com`. Used for the OIDC redirect (`/auth/callback` under it) and for links; with an `https` URL, session cookies are marked `Secure`. An absolute http(s) URL.
 
 Changes to `server` take effect after a restart.
 
@@ -53,7 +53,7 @@ Where TMDB, TheTVDB and TheXEM are asked. Default `https://ygg.ratatosk.tv`, the
 
 ## indexers
 
-Usenet indexers that speak Newznab. There is no Prowlarr: a `prowlarr` section is an error that says how to move its indexers here.
+Usenet indexers that speak Newznab, which ratatosk queries directly.
 
 ### `indexers.rssInterval`
 
@@ -113,7 +113,7 @@ The indexer's own limits, so ratatosk stays inside your account's allowance. The
 | `queries` | 0 | RSS reads and searches per window; 0 means no limit |
 | `grabs` | 0 | NZB downloads per window; 0 means no limit |
 | `window` | `24h` | `24h` or `1h`, a rolling window |
-| `spacing` | `2s` | least time between two requests, 0 to `1m` |
+| `spacing` | `2s` | least time between two requests, at most `1m` |
 
 ## clients
 

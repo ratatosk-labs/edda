@@ -18,7 +18,7 @@
 		},
 		{
 			title: 'Search',
-			text: 'Reads your Newznab indexers directly, by RSS and when something is wanted, and keeps to the limits you give each one. No Prowlarr in between.'
+			text: 'Reads your Newznab indexers directly, by RSS and when something is wanted, and keeps to the limits you give each one.'
 		},
 		{
 			title: 'Scoring',
@@ -26,7 +26,7 @@
 		},
 		{
 			title: 'Import',
-			text: 'Sends the best release to SABnzbd- or NZBGet-compatible services, then hardlinks what finishes into the library and names it the TRaSH way. Existing folders come in through Library Import. Without indexers and a client, ratatosk is a library manager only.'
+			text: 'Sends the best release to SABnzbd- or NZBGet-compatible services, then hardlinks what finishes into the library and names it the TRaSH way. Existing folders are added from the Manual import page. Without indexers and a client, ratatosk is a library manager only.'
 		}
 	];
 

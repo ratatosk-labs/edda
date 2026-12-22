@@ -52,4 +52,4 @@ Everyone who can reach ratatosk is an admin. Use it only on a network you trust,
 
 ## In every mode
 
-Session cookies are encrypted, `HttpOnly`, `Secure` and `SameSite=Lax`. Every response carries a strict Content Security Policy. `/healthz`, `/readyz` and `/metrics` need no login, and the metrics hold no titles.
+Session cookies are encrypted, `HttpOnly` and `SameSite=Lax`, and `Secure` when `server.publicURL` is `https`. Every response carries a strict Content Security Policy. `/healthz`, `/readyz` and `/metrics` need no login, and the metrics hold no titles.

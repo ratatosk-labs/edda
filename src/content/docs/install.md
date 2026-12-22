@@ -11,7 +11,7 @@ ratatosk is one static binary, shipped as a small container image (distroless, r
 - a **data folder** for its SQLite database and caches, by default the config file's folder;
 - your **download folder and library folders**, at the paths the config names.
 
-> Images are published from the first release, 0.1.0. Until then, build one from the [source](https://github.com/ratatosk-labs/ratatosk) with `just image`.
+> Images are on GitHub's container registry: a tag per release such as `0.1.0`, `latest` for the newest release, and `dev` for the newest build of the main branch.
 
 ## Docker Compose
 
@@ -127,14 +127,14 @@ Probes and monitoring:
 | Path | |
 |---|---|
 | `/healthz` | liveness: the process answers |
-| `/readyz` | readiness: the database works and a config is loaded |
+| `/readyz` | readiness: the database answers |
 | `/metrics` | Prometheus metrics, without titles |
 
 ## Commands
 
 ```shell
 ratatosk serve [--config /config/ratatosk.yaml] [--data-dir DIR]
-ratatosk validate FILE        # checks a config file; exits non-zero on mistakes
-ratatosk reset-admin          # removes the local admin; the next start logs a setup code
+ratatosk validate [--cache DIR] [--trash-dir DIR] FILE   # checks a config file; exits non-zero on mistakes
+ratatosk reset-admin [--config FILE] [--data-dir DIR]   # removes the local admin; the next start logs a setup code
 ratatosk version
 ```

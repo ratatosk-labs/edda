@@ -39,11 +39,11 @@ Polling instead of watching the file means a Kubernetes ConfigMap, which is swap
 ratatosk validate ratatosk.yaml
 ```
 
-It downloads the TRaSH data for the pinned commit once into a cache (`--cache DIR`), or reads a local copy of TRaSH's `docs/json` folder with `--trash-dir DIR`. Secrets are not needed.
+It downloads the TRaSH data for the pinned commit once into a cache (`--cache DIR`), or reads a local copy of TRaSH's `docs/json` folder with `--trash-dir DIR`. Service keys are not needed. With `auth.mode: oidc` it does check that `RATATOSK_OIDC_CLIENT_SECRET` is set, so give it any value in CI.
 
 ## Defaults
 
-Every key has a default except the few the [smallest config](/docs/examples#smallest) sets: the public URL, at least one indexer, a download client, the downloads folder and a library root. A partial `naming` block changes only the keys it sets.
+Every key has a default except the public URL and at least one library root. The [smallest config](/docs/examples#smallest) adds an indexer, a download client and the downloads folder. A partial `naming` block changes only the keys it sets.
 
 ## The file or the UI
 

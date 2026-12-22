@@ -5,9 +5,9 @@ order: 1
 summary: What ratatosk is, what it does for you, and what it leaves out on purpose.
 ---
 
-ratatosk manages a library of movies, series and anime downloaded from usenet. It does the work Sonarr, Radarr and Prowlarr do together, in one program with one database: it knows what you have and what you want, looks for releases on your Newznab indexers, picks the best one with [TRaSH Guides](https://trash-guides.info) scoring, hands it to a SABnzbd- or NZBGet-compatible service, and imports the result into your library.
+ratatosk manages a library of movies, series and anime downloaded from usenet. One program with one database does all of it: it knows what you have and what you want, looks for releases on your Newznab indexers, picks the best one with [TRaSH Guides](https://trash-guides.info) scoring, hands it to a SABnzbd- or NZBGet-compatible service, and imports the result into your library.
 
-> ratatosk is in early development and has not had a release yet. The config format can still change, and these pages follow the code as it is now.
+> ratatosk is in early development: 0.1.0 is its first release. The config format can still change, and these pages follow the newest release.
 
 ## How it works
 
@@ -24,7 +24,7 @@ Series, anime and movies are separate libraries, each with its own root folder, 
 
 ## Without downloads
 
-Indexers and a download client are optional. Leave both out and ratatosk manages the library you already have: it adds existing folders through Library Import, keeps metadata current, names and organises files, reads their audio and subtitle languages, and shows what is missing. Searching, the queue and the blocklist are hidden. Add indexers and a client later and it starts downloading. See the [library-only example](/docs/examples#library-only).
+Indexers and a download client are optional. Leave both out and ratatosk manages the library you already have: it adds existing folders from the Manual import page, keeps metadata current, names and organises files, reads their audio and subtitle languages, and shows what is missing. Searching, the queue and the blocklist are hidden. Add indexers and a client later and it starts downloading. See the [library-only example](/docs/examples#library-only).
 
 ## Declared in a file
 
@@ -35,8 +35,8 @@ Everything ratatosk needs can be written down: [one YAML file](/docs/configurati
 - **Torrents.** Usenet only.
 - **Requests.** Use a request app in front of ratatosk.
 - **Users.** One local admin, or admins and viewers from your OIDC provider. No user management.
-- **Indexer management.** Indexers are listed in the config file. There is no Prowlarr, and no indexer sync.
-- **Plugins, custom scripts, calendars, subtitles.**
+- **Indexer management.** Indexers are listed in the config file, with no indexer sync.
+- **Plugins, custom scripts, calendars, subtitle downloads.** Subtitle files that come with a release are imported with it.
 
 ## Next
 

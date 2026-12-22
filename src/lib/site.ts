@@ -47,7 +47,6 @@ export const tools: Record<string, string> = {
 	TRaSH: 'https://trash-guides.info',
 	Sonarr: 'https://sonarr.tv',
 	Radarr: 'https://radarr.video',
-	Prowlarr: 'https://prowlarr.com',
 	TMDB: 'https://www.themoviedb.org',
 	TheTVDB: 'https://thetvdb.com',
 	TheXEM: 'https://thexem.info',
