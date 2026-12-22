@@ -1,0 +1,46 @@
+# title: Your own profiles
+# about: A profile can start from a TRaSH profile and change it, or be written from scratch: qualities lowest first, a cutoff, score thresholds and format scores. Format IDs are TRaSH's.
+server:
+  publicURL: https://ratatosk.example.com
+
+indexers:
+  list:
+    - name: main
+      url: https://indexer.example.com/api
+
+clients:
+  - name: sab
+    type: sabnzbd
+    url: http://sabnzbd:8080
+    category: { series: tv, movie: movies }
+
+paths:
+  downloads: /data/usenet
+  roots: { series: /data/media/tv, movie: /data/media/movies }
+
+trash:
+  ref: f5fd613347f6666fa55912f5863b6205161dd442
+
+profiles:
+  series:
+    # TRaSH's WEB-1080p, but stop upgrading at WEBDL and accept no less than a 0 score
+    "WEB-1080p":
+      trashProfile: 72dae194fc92bf828f32cde7744e51a1
+      cutoff: WEBDL-1080p
+      minScore: 0
+    # from scratch: any 720p or 1080p, upgraded to Bluray-1080p
+    "Anything HD":
+      qualities: [HDTV-720p, WEBRip-720p, WEBDL-720p, HDTV-1080p, WEBRip-1080p, WEBDL-1080p, Bluray-1080p]
+      cutoff: Bluray-1080p
+      formats:
+        - { trash: 15a05bc7c1a36e2b57fd628f8977e2fc, score: -10000 } # AV1: never
+  movies:
+    "HD Bluray + WEB":
+      trashProfile: d1d67249d3890e49bc12e275d989a7e9
+      cutoffScore: 5000
+      formats:
+        - { trash: cae4ca30163749b891686f95532519bd, score: 200 } # AV1: welcome
+
+defaults:
+  seriesProfile: "WEB-1080p"
+  movieProfile: "HD Bluray + WEB"

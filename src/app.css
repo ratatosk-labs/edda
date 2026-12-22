@@ -1,0 +1,345 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* The logo's colours: ink, paper, and the acorn's cap. */
+:root {
+	--paper: #f6f4ef;
+	--paper-2: #efece5;
+	--ink: #1b1f1d;
+	--ink-2: #4d524f;
+	--ink-3: #7a7f7b;
+	--rule: #ddd8ce;
+	--cap: #c4552d;
+	--cap-ink: #a8431f;
+	--code: #fbfaf7;
+
+	--shiki-foreground: #2a2f2c;
+	--shiki-background: transparent;
+	--shiki-token-comment: #8a8e89;
+	--shiki-token-keyword: #a8431f;
+	--shiki-token-string: #3f6b4a;
+	--shiki-token-string-expression: #3f6b4a;
+	--shiki-token-constant: #2f5d86;
+	--shiki-token-parameter: #2a2f2c;
+	--shiki-token-function: #2f5d86;
+	--shiki-token-punctuation: #7a7f7b;
+	--shiki-token-link: #a8431f;
+}
+
+.dark {
+	--paper: #121413;
+	--paper-2: #1a1d1b;
+	--ink: #e8e6e1;
+	--ink-2: #b4b5b0;
+	--ink-3: #858983;
+	--rule: #2c302e;
+	--cap: #d8683f;
+	--cap-ink: #e58a63;
+	--code: #161917;
+
+	--shiki-foreground: #dcdad4;
+	--shiki-token-comment: #7c8079;
+	--shiki-token-keyword: #e58a63;
+	--shiki-token-string: #9cc5a1;
+	--shiki-token-string-expression: #9cc5a1;
+	--shiki-token-constant: #9bbfe0;
+	--shiki-token-parameter: #dcdad4;
+	--shiki-token-function: #9bbfe0;
+	--shiki-token-punctuation: #858983;
+	--shiki-token-link: #e58a63;
+}
+
+@theme {
+	--font-sans: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+	--font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+	--color-paper: var(--paper);
+	--color-paper-2: var(--paper-2);
+	--color-ink: var(--ink);
+	--color-ink-2: var(--ink-2);
+	--color-ink-3: var(--ink-3);
+	--color-rule: var(--rule);
+	--color-cap: var(--cap);
+	--color-cap-ink: var(--cap-ink);
+	--color-code: var(--code);
+
+	--radius-sm: 3px;
+	--radius-md: 4px;
+	--radius-lg: 6px;
+}
+
+html {
+	background: var(--paper);
+	color: var(--ink);
+	color-scheme: light;
+	-webkit-text-size-adjust: 100%;
+	scroll-padding-top: 5rem;
+}
+/* below xl the docs pin a menu bar under the header too */
+@media (width < 80rem) {
+	html {
+		scroll-padding-top: 8rem;
+	}
+}
+html.dark {
+	color-scheme: dark;
+}
+body {
+	font-family: var(--font-sans);
+	font-feature-settings: 'ss01';
+}
+::selection {
+	background: color-mix(in srgb, var(--cap) 28%, transparent);
+}
+:focus-visible {
+	outline: 2px solid var(--cap);
+	outline-offset: 2px;
+}
+
+/* Screenshots: one per theme */
+.only-light {
+	display: block;
+}
+.only-dark {
+	display: none;
+}
+.dark .only-light {
+	display: none;
+}
+.dark .only-dark {
+	display: block;
+}
+
+/* Long text: the docs and the home page's prose */
+.prose {
+	font-family: var(--font-serif);
+	font-size: 1.0625rem;
+	line-height: 1.7;
+	color: var(--ink);
+}
+.prose > * + * {
+	margin-top: 1.1em;
+}
+.prose h2,
+.prose h3,
+.prose h4 {
+	font-family: var(--font-sans);
+	font-weight: 600;
+	line-height: 1.25;
+	letter-spacing: -0.01em;
+}
+.prose h2 {
+	font-size: 1.5rem;
+	margin-top: 2.6em;
+	padding-top: 1.2em;
+	border-top: 1px solid var(--rule);
+}
+.prose h3 {
+	font-size: 1.15rem;
+	margin-top: 2em;
+}
+.prose h4 {
+	font-size: 1rem;
+	margin-top: 1.6em;
+}
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * {
+	margin-top: 0.6em;
+}
+.prose .anchor {
+	color: inherit;
+	text-decoration: none;
+}
+.prose .anchor:hover::after {
+	content: ' #';
+	color: var(--ink-3);
+}
+.prose a {
+	color: var(--cap-ink);
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+.prose a:hover {
+	text-decoration-thickness: 2px;
+}
+.prose strong {
+	font-weight: 650;
+}
+.prose ul,
+.prose ol {
+	padding-left: 1.3em;
+}
+.prose ul {
+	list-style: '– ';
+}
+.prose ol {
+	list-style: decimal;
+}
+.prose li + li {
+	margin-top: 0.35em;
+}
+.prose li::marker {
+	color: var(--ink-3);
+}
+.prose :not(pre) > code {
+	font-family: var(--font-mono);
+	font-size: 0.84em;
+	padding: 0.1em 0.3em;
+	border-radius: var(--radius-sm);
+	background: var(--paper-2);
+	border: 1px solid var(--rule);
+	white-space: nowrap;
+}
+.prose blockquote {
+	border-left: 3px solid var(--cap);
+	padding: 0.1em 0 0.1em 1em;
+	color: var(--ink-2);
+}
+.prose hr {
+	border: 0;
+	border-top: 1px solid var(--rule);
+	margin: 2.5em 0;
+}
+.prose table {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: var(--font-sans);
+	font-size: 0.92rem;
+	line-height: 1.5;
+	display: block;
+	overflow-x: auto;
+}
+.prose th {
+	text-align: left;
+	font-weight: 600;
+	color: var(--ink-2);
+	border-bottom: 1px solid var(--ink-3);
+}
+.prose th,
+.prose td {
+	padding: 0.5em 0.9em 0.5em 0;
+	vertical-align: top;
+}
+.prose td {
+	border-bottom: 1px solid var(--rule);
+}
+.prose td code {
+	white-space: nowrap;
+}
+
+/* Code blocks, from the docs' Markdown and the examples */
+.code {
+	border: 1px solid var(--rule);
+	border-radius: var(--radius-lg);
+	background: var(--code);
+	overflow: hidden;
+}
+.code-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding: 0.35rem 0.5rem 0.35rem 0.9rem;
+	border-bottom: 1px solid var(--rule);
+	font-family: var(--font-mono);
+	font-size: 0.78rem;
+	color: var(--ink-3);
+}
+.code pre {
+	font-family: var(--font-mono);
+	font-size: 0.84rem;
+	line-height: 1.65;
+	padding: 0.9rem 1rem;
+	overflow-x: auto;
+	tab-size: 2;
+}
+.code pre code {
+	font-family: inherit;
+}
+.copy {
+	font-family: var(--font-sans);
+	font-size: 0.78rem;
+	color: var(--ink-2);
+	padding: 0.15rem 0.5rem;
+	border-radius: var(--radius-sm);
+	cursor: pointer;
+}
+.copy:hover {
+	background: var(--paper-2);
+	color: var(--ink);
+}
+/* config keys as headings: plain monospace, not chips */
+.prose h2 code,
+.prose h3 code,
+.prose h4 code {
+	font-family: var(--font-mono);
+	font-size: 0.92em;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+	background: none;
+	border: 0;
+	padding: 0;
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+
+/* a term with its explanation on hover or focus (site.ts terms) */
+.term {
+	position: relative;
+	text-decoration: underline dotted var(--ink-3);
+	text-underline-offset: 0.2em;
+	cursor: help;
+}
+.term:focus-visible {
+	outline: 2px solid var(--cap);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+.term .tip {
+	position: absolute;
+	left: 50%;
+	bottom: calc(100% + 0.5rem);
+	z-index: 20;
+	width: max-content;
+	max-width: min(20rem, 80vw);
+	translate: -50% 0;
+	padding: 0.55rem 0.7rem;
+	border-radius: var(--radius-md);
+	background: var(--ink);
+	color: var(--paper);
+	font-family: var(--font-sans);
+	font-size: 0.82rem;
+	font-weight: 400;
+	line-height: 1.45;
+	text-align: left;
+	white-space: normal;
+	pointer-events: none;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 120ms;
+}
+.term:hover .tip,
+.term:focus .tip {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* tools linked by annotate() outside the docs: as the hero's link; .prose a wins inside the docs */
+:where(a.tool) {
+	color: var(--color-ink);
+	text-decoration: underline;
+	text-decoration-color: var(--color-rule);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 4px;
+}
+:where(a.tool):hover {
+	text-decoration-color: var(--color-cap);
+}

@@ -1,0 +1,28 @@
+# title: Behind your own login, with your own keys
+# about: `auth.mode: none` turns ratatosk's login off, for a trusted network or a proxy that does the login. `metadata.url: ""` asks TMDB and TheTVDB directly with your keys (RATATOSK_TMDB_API_KEY, optionally RATATOSK_TVDB_API_KEY) instead of the public yggdrasil.
+server:
+  publicURL: https://ratatosk.example.com
+
+auth:
+  mode: none
+
+metadata:
+  url: ""
+
+indexers:
+  list:
+    - name: main
+      url: https://indexer.example.com/api
+
+clients:
+  - name: nzbget
+    type: nzbget
+    url: http://nzbget:6789
+    category: { series: Series, movie: Movies }
+
+paths:
+  downloads: /downloads
+  roots: { series: /media/tv, movie: /media/movies }
+  # NZBGet sees the downloads under another path than ratatosk
+  remap:
+    - { client: /data/usenet, local: /downloads }

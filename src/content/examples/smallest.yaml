@@ -1,0 +1,19 @@
+# title: The smallest config
+# about: One indexer, one download client, two libraries. Without `auth` there is one local admin; without `profiles` you pick TRaSH profiles on the Profiles page. Keys go in the environment or on the Status page.
+server:
+  publicURL: https://ratatosk.example.com
+
+indexers:
+  list:
+    - name: main
+      url: https://indexer.example.com/api
+
+clients:
+  - name: sab
+    type: sabnzbd
+    url: http://sabnzbd:8080
+    category: { series: tv, movie: movies }
+
+paths:
+  downloads: /data/usenet
+  roots: { series: /data/media/tv, movie: /data/media/movies }

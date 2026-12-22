@@ -1,0 +1,32 @@
+# title: Movies only
+# about: A library is on when it has a root, so this is a Radarr replacement and nothing else. Profiles are in the file: two TRaSH profiles, with AV1 allowed in both.
+server:
+  publicURL: https://movies.example.com
+
+indexers:
+  list:
+    - name: main
+      url: https://indexer.example.com/api
+      limits: { queries: 100, grabs: 50 }
+
+clients:
+  - name: sab
+    type: sabnzbd
+    url: http://sabnzbd:8080
+    category: { movie: movies }
+
+paths:
+  downloads: /data/usenet
+  roots: { movie: /data/media/movies }
+
+trash:
+  ref: f5fd613347f6666fa55912f5863b6205161dd442
+
+profiles:
+  movies:
+    formats: [{ trash: cae4ca30163749b891686f95532519bd, score: 200 }] # AV1, for both profiles
+    "HD Bluray + WEB": { trashProfile: d1d67249d3890e49bc12e275d989a7e9 }
+    "UHD Bluray + WEB": { trashProfile: 64fb5f9858489bdac2af690e27c8f42f }
+
+defaults:
+  movieProfile: "HD Bluray + WEB"

@@ -1,0 +1,9 @@
+# title: Library only
+# about: No indexers and no download client: ratatosk keeps the library you already have and downloads nothing. Add existing folders with Library Import; ratatosk keeps their metadata current, renames them on request and shows what is missing. Without download clients, `paths.downloads` is not needed.
+server:
+  publicURL: https://ratatosk.example.com
+
+paths:
+  roots:
+    series: /media/tv
+    movie: /media/movies

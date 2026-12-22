@@ -1,0 +1,71 @@
+# title: A complete setup
+# about: Sign-in through an OIDC provider, several indexers with their limits, two download clients, all three libraries, profiles in the file and a naming change.
+server:
+  listen: ":8080"
+  publicURL: https://ratatosk.example.com
+
+auth:
+  issuer: https://id.example.com
+  clientID: ratatosk
+  adminGroup: ratatosk_admins
+  viewerGroup: ratatosk           # read-only; anyone in neither group gets a 403
+
+indexers:
+  rssInterval: 15m
+  list:
+    - name: main
+      title: Main indexer
+      url: https://indexer.example.com/api
+      priority: 10
+      limits: { queries: 100, grabs: 50 }       # per 24 hours
+    - name: backup
+      title: Backup indexer
+      url: https://backup.example.net/api
+      limits: { queries: 10, grabs: 5, window: 1h, spacing: 5s }
+    - name: anime
+      title: Anime indexer
+      url: https://anime.example.org/api
+      noKey: true
+      libraries: [anime]                       # searched only for anime
+
+clients:                            # tried in this order
+  - name: sab
+    type: sabnzbd
+    url: http://sabnzbd:8080
+    publicURL: https://sab.example.com   # linked from the queue
+    category: { series: tv, anime: anime, movie: movies }
+  - name: nzbget
+    type: nzbget
+    url: http://nzbget:6789
+    category: { series: tv, anime: anime, movie: movies }
+
+paths:
+  downloads: /data/usenet
+  roots: { series: /data/media/tv, anime: /data/media/anime, movie: /data/media/movies }
+
+trash:
+  ref: f5fd613347f6666fa55912f5863b6205161dd442   # bump it in a pull request
+
+profiles:
+  series:
+    formats: [{ trash: 15a05bc7c1a36e2b57fd628f8977e2fc, score: 200 }] # AV1 (Sonarr's ID)
+    "WEB-1080p": { trashProfile: 72dae194fc92bf828f32cde7744e51a1 }
+    "WEB-2160p": { trashProfile: d1498e7d189fbe6c7110ceaabb7473e6 }
+  anime:
+    formats: [{ trash: 15a05bc7c1a36e2b57fd628f8977e2fc, score: 200 }] # AV1 (Sonarr's ID)
+    "Remux-1080p": { trashProfile: 20e0fc959f1f1704bed501f23bdae76f }
+  movies:
+    formats: [{ trash: cae4ca30163749b891686f95532519bd, score: 200 }] # AV1 (Radarr's ID)
+    "HD Bluray + WEB": { trashProfile: d1d67249d3890e49bc12e275d989a7e9 }
+    "UHD Bluray + WEB": { trashProfile: 64fb5f9858489bdac2af690e27c8f42f }
+
+defaults:
+  seriesProfile: "WEB-1080p"
+  animeProfile: "Remux-1080p"
+  movieProfile: "HD Bluray + WEB"
+
+naming:                             # only the keys you set change
+  movieFolder: "{Movie CleanTitle} ({Release Year})"
+
+import:
+  mode: hardlink

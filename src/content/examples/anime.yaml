@@ -1,0 +1,38 @@
+# title: Series and anime
+# about: Anime is its own library with its own root, profile and download category. The second indexer is an anime indexer that asks for no API key, so it is marked `noKey: true` and needs no secret, and `libraries: [anime]` keeps it to anime. Anime profiles use Sonarr's data, so Sonarr format IDs.
+server:
+  publicURL: https://ratatosk.example.com
+
+indexers:
+  list:
+    - name: main
+      url: https://indexer.example.com/api
+      priority: 10
+    - name: anime
+      title: Anime indexer
+      url: https://anime.example.org/api
+      noKey: true
+      libraries: [anime]                       # searched only for anime
+
+clients:
+  - name: sab
+    type: sabnzbd
+    url: http://sabnzbd:8080
+    category: { series: tv, anime: anime }
+
+paths:
+  downloads: /data/usenet
+  roots: { series: /data/media/tv, anime: /data/media/anime }
+
+trash:
+  ref: f5fd613347f6666fa55912f5863b6205161dd442
+
+profiles:
+  series:
+    "WEB-1080p": { trashProfile: 72dae194fc92bf828f32cde7744e51a1 }
+  anime:
+    "Remux-1080p": { trashProfile: 20e0fc959f1f1704bed501f23bdae76f }
+
+defaults:
+  seriesProfile: "WEB-1080p"
+  animeProfile: "Remux-1080p"
