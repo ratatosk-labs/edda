@@ -120,7 +120,7 @@ Open ratatosk, enter the code and choose a password of at least 12 characters. T
 
 ## An existing library
 
-Point the library roots at the folders you already have, then open **Library import**. It lists every folder in the roots that is not in the library yet:
+Point the library roots at the folders you already have, then open **Import**. Its **Folders** tab lists every folder in the roots that is not in the library yet:
 
 - **Identified**: the folder's name carries a TVDB or TMDB id, such as `Breaking Bad (2008) [tvdbid-81189]` or `Inception (2010) [tmdbid-27205]`. Each row shows what the id is. Import them all at once.
 - **Not identified**: no id in the name, or one that is not found. Nothing is guessed: identify each folder by searching for it, and it moves to the first list.

@@ -26,7 +26,7 @@
 		},
 		{
 			title: 'Import',
-			text: 'Sends the best release to SABnzbd- or NZBGet-compatible services, then hardlinks what finishes into the library and names it the TRaSH way. Existing folders come in all at once through Library import. Without indexers and a client, ratatosk is a library manager only.'
+			text: 'Sends the best release to SABnzbd- or NZBGet-compatible services, then hardlinks what finishes into the library and names it the TRaSH way. Existing folders come in all at once from the Import page. Without indexers and a client, ratatosk is a library manager only.'
 		}
 	];
 
