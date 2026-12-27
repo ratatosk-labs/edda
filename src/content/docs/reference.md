@@ -104,6 +104,20 @@ The libraries the indexer is used for: any of `series`, `anime` and `movie`, eac
       libraries: [anime]
 ```
 
+### `indexers.list[].mode`
+
+Which searches use the indexer:
+
+- `both` (default): RSS, automatic searches and interactive searches.
+- `automatic`: RSS and automatic searches (the daily wanted search, the search after adding, the search after a failed download, and the Search button). Interactive search leaves it out.
+- `interactive`: interactive search only. RSS and automatic searches leave it out, so it spends its allowance only on releases you pick by hand.
+
+```yaml
+    - name: backup
+      url: https://backup.example.net/api
+      mode: interactive
+```
+
 ### `indexers.list[].limits`
 
 The indexer's own limits, so ratatosk stays inside your account's allowance. The Status page shows how much of each is used.
