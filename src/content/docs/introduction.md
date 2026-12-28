@@ -7,7 +7,7 @@ summary: What ratatosk is, what it does for you, and what it leaves out on purpo
 
 ratatosk manages a library of movies, series and anime downloaded from usenet. One program with one database does all of it: it knows what you have and what you want, looks for releases on your Newznab indexers, picks the best one with [TRaSH Guides](https://trash-guides.info) scoring, hands it to a SABnzbd- or NZBGet-compatible service, and imports the result into your library.
 
-> ratatosk is in early development: 0.1.0 is its first release. The config format can still change, and these pages follow the newest release.
+> ratatosk is in early development (0.1). The config format can still change, and these pages follow the newest release.
 
 ## How it works
 

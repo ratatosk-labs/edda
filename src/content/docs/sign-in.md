@@ -53,3 +53,5 @@ Everyone who can reach ratatosk is an admin. Use it only on a network you trust,
 ## In every mode
 
 Session cookies are encrypted, `HttpOnly` and `SameSite=Lax`, and `Secure` when `server.publicURL` is `https`. Every response carries a strict Content Security Policy. `/healthz`, `/readyz` and `/metrics` need no login, and the metrics hold no titles.
+
+ratatosk connects to the indexer and download client URLs in the config file, internal addresses included, and an admin's manual import may read any path under the downloads folder and the library roots. Whoever can change the config file, or is an admin, decides what ratatosk talks to and reads, so keep both to people you trust. Behind a proxy with `https`, set `server.publicURL` to the `https` address so cookies are marked `Secure`.
