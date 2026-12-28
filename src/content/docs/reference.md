@@ -331,3 +331,25 @@ Series tokens include `Series Title`, `Series CleanTitle`, `Series TitleYear`, `
 ### `import.mode`
 
 `hardlink` (default) or `copy`. Hardlinks need the downloads and the library on one filesystem. Files are never moved out of the downloads folder.
+
+## apiKeys
+
+Optional. Keys for other services that call ratatosk, such as Silo's ratatosk plugin. Each key is declared here with a name and a scope. Its secret comes from `RATATOSK_API_KEY_<NAME>` or is created on the Integrations page, where it is shown once. A service sends it in the `X-Api-Key` header, and history names the key as the actor (`api:silo`).
+
+```yaml
+apiKeys:
+  - name: silo
+    scope: requests
+  - name: silo_autoscan
+    scope: read
+```
+
+### `apiKeys[].name`
+
+**Required.** Lower case letters, digits and `_`, unique. It names the key's variable: `silo` reads `RATATOSK_API_KEY_SILO`.
+
+### `apiKeys[].scope`
+
+`read` (default): libraries, profiles, request status and the file changes feed. `requests`: all of that, and adding titles and searching for them. A key reaches nothing else.
+
+Webhooks are not declared here: they are set up on the Integrations page, because their URLs often hold a token. They send what Sonarr and Radarr send (On Import, On Upgrade, On Rename, On File Delete, On Series or Movie Delete), so a media server's Sonarr or Radarr webhook takes them as they are.
