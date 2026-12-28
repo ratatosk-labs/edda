@@ -334,19 +334,19 @@ Series tokens include `Series Title`, `Series CleanTitle`, `Series TitleYear`, `
 
 ## apiKeys
 
-Optional. Keys for other services that call ratatosk, such as Silo's ratatosk plugin. Each key is declared here with a name and a scope. Its secret comes from `RATATOSK_API_KEY_<NAME>` or is created on the Integrations page, where it is shown once. A service sends it in the `X-Api-Key` header, and history names the key as the actor (`api:silo`).
+Optional. Keys for other services that call ratatosk, such as a request app or a media server. Each key is declared here with a name and a scope. Its secret comes from `RATATOSK_API_KEY_<NAME>` or is created on the Integrations page, where it is shown once. A service sends it in the `X-Api-Key` header, and history names the key as the actor (`api:requests_app`).
 
 ```yaml
 apiKeys:
-  - name: silo
+  - name: requests_app
     scope: requests
-  - name: silo_autoscan
+  - name: scanner
     scope: read
 ```
 
 ### `apiKeys[].name`
 
-**Required.** Lower case letters, digits and `_`, unique. It names the key's variable: `silo` reads `RATATOSK_API_KEY_SILO`.
+**Required.** Lower case letters, digits and `_`, unique. It names the key's variable: `scanner` reads `RATATOSK_API_KEY_SCANNER`.
 
 ### `apiKeys[].scope`
 
