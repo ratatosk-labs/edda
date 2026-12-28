@@ -111,12 +111,15 @@ Which searches use the indexer:
 - `both` (default): RSS, automatic searches and interactive searches.
 - `automatic`: RSS and automatic searches (the daily wanted search, the search after adding, the search after a failed download, and the Search button). Interactive search leaves it out.
 - `interactive`: interactive search only. RSS and automatic searches leave it out, so it spends its allowance only on releases you pick by hand.
+- `onDemand`: only when you ask for it. An interactive search starts without it and shows an **Ask** button with the queries asking will take; RSS and automatic searches never use it. For an indexer with a very small allowance.
 
 ```yaml
-    - name: backup
-      url: https://backup.example.net/api
-      mode: interactive
+    - name: tiny
+      url: https://tiny.example.net/api
+      mode: onDemand
 ```
+
+See [Indexers](/docs/indexers#mode) for more.
 
 ### `indexers.list[].limits`
 
