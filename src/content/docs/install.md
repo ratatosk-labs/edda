@@ -11,14 +11,14 @@ ratatosk is one static binary, shipped as a small container image (distroless, r
 - a **data folder** for its SQLite database and caches, by default the config file's folder;
 - your **download folder and library folders**, at the paths the config names.
 
-> Images are on GitHub's container registry: a tag per release such as `0.1.11`, `latest` for the newest release, and `dev` for the newest build of the main branch.
+> Images are on GitHub's container registry: a tag per release such as `0.1.12`, `latest` for the newest release, and `dev` for the newest build of the main branch.
 
 ## Docker Compose
 
 ```yaml title="compose.yaml"
 services:
   ratatosk:
-    image: ghcr.io/ratatosk-labs/ratatosk:0.1.11 # or latest
+    image: ghcr.io/ratatosk-labs/ratatosk:0.1.12 # or latest
     restart: unless-stopped
     user: "1000:1000" # owns /config and can write to /data
     ports:
