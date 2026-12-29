@@ -352,4 +352,4 @@ apiKeys:
 
 `read` (default): libraries, profiles, request status and the file changes feed. `requests`: all of that, and adding titles and searching for them. A key reaches nothing else.
 
-Webhooks are not declared here: they are set up on the Integrations page, because their URLs often hold a token. They send what Sonarr and Radarr send (On Import, On Upgrade, On Rename, On File Delete, On Series or Movie Delete), so a media server's Sonarr or Radarr webhook takes them as they are.
+Webhooks are not declared here: they are set up on the Integrations page (see [integrations](/docs/integrations)), because their URLs often hold a token. They send what Sonarr and Radarr send (On Import, On Upgrade, On Rename, On File Delete, On Series or Movie Delete), so a media server's Sonarr or Radarr webhook takes them as they are.

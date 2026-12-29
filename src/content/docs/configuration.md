@@ -53,8 +53,9 @@ Some things can be set in either place, but never both at once:
 |---|---|---|
 | Quality profiles and defaults | `profiles`, `defaults`, `trash.ref` | the Profiles page |
 | Indexer and download client keys | environment variables | the Status page |
+| API key secrets | environment variables | the Integrations page |
 
-When the file has a `profiles` section, the Profiles page shows those profiles and changes nothing. When it leaves the section out, the page lets you pick TRaSH profiles and change their scores, and keeps them in the database. Everything else is file only.
+When the file has a `profiles` section, the Profiles page shows those profiles and changes nothing. When it leaves the section out, the page lets you pick TRaSH profiles and change their scores, and keeps them in the database. Everything else is file only, except webhooks, which are set up only on the [Integrations page](/docs/integrations).
 
 ## The roots are the library
 

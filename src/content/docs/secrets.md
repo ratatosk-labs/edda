@@ -19,6 +19,7 @@ Secrets have fixed names and are read once at start, so changing one needs a res
 | `RATATOSK_TMDB_API_KEY` | only with `metadata.url: ""`: a TMDB v3 key or v4 read access token |
 | `RATATOSK_TVDB_API_KEY` | optional, with `metadata.url: ""`: turns TheTVDB on |
 | `RATATOSK_TVDB_PIN` | optional: TheTVDB subscriber PIN, for keys that need one |
+| `RATATOSK_API_KEY_<NAME>` | optional, each key in `apiKeys`; `<NAME>` is its `name` in upper case. Unset, the key is created on the [Integrations page](/docs/integrations) |
 
 An indexer named `main` reads `RATATOSK_INDEXER_MAIN_API_KEY`; a client named `sab` reads `RATATOSK_CLIENT_SAB_API_KEY`.
 
